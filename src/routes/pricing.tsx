@@ -79,14 +79,13 @@ function Pricing() {
               <Reveal delay={120}>you get back</Reveal>
             </h1>
             <p className="mt-3 text-[15px] fade-in [animation-delay:400ms]">
-              Start free, then let Heron work inside your tools. Move up, down, or cancel whenever
-              you like.
+              A concept pricing study for discussion. No plan or payment is available through this page.
             </p>
           </div>
         </section>
         <div className="grid border-t border-border md:grid-cols-[1fr_3fr]">
           <div className="hidden md:block" />
-          <div className="grid grid-cols-2 border-l border-border">
+          <div className="grid grid-cols-2 border-l border-border" role="group" aria-label="Pricing period">
             {[false, true].map((y) => (
               <Button
                 variant="ghost"
@@ -97,7 +96,7 @@ function Pricing() {
               >
                 {y ? (
                   <>
-                    <span className="text-primary">✦</span> Yearly (save 15%)
+                    <span className="text-primary">✦</span> Yearly example
                   </>
                 ) : (
                   "Monthly"
@@ -111,11 +110,11 @@ function Pricing() {
           {plans.map((p, i) => (
             <div
               key={p.n}
-              className="flex flex-col border-l border-border p-4 fade-in"
+              className="flex min-h-[220px] flex-col border-l border-border p-4 fade-in md:min-h-[250px]"
               style={{ animationDelay: `${i * 100}ms` }}
             >
               <span className="text-[11px] font-bold uppercase">{p.n}</span>
-              <span className="mt-1 min-h-8 text-[10px] leading-tight text-muted-foreground">
+              <span className="mt-1 min-h-10 text-[10px] leading-tight text-muted-foreground">
                 {p.d}
               </span>
               <span className="mt-5 text-2xl font-semibold tracking-tight">
@@ -124,7 +123,7 @@ function Pricing() {
               </span>
               <Link
                 to="/contact-us"
-                className={`group mt-4 flex items-center justify-between px-2 py-2 label transition-colors ${p.dark ? "bg-ink text-ink-foreground hover:bg-primary" : "bg-primary text-primary-foreground hover:bg-ink"}`}
+                className={`group mt-auto flex items-center justify-between px-2 py-2 label transition-colors ${p.dark ? "bg-ink text-ink-foreground hover:bg-primary" : "bg-primary text-primary-foreground hover:bg-ink"}`}
               >
                 {p.cta}
                 <span className="border-l border-current/30 pl-2 transition-transform group-hover:translate-x-0.5">
@@ -135,8 +134,8 @@ function Pricing() {
           ))}
         </div>
         <p className="border-t border-border px-4 py-3 label text-muted-foreground">
-          Illustrative plans and prices · Not a subscription offer
-          {yearly ? " · Annual billing shown as monthly equivalent" : ""}
+          Illustrative concept rates only · No plans or payments are offered
+          {yearly ? " · Yearly example shown as a monthly equivalent" : ""}
         </p>
         <div
           className="overflow-x-auto"

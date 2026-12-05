@@ -333,6 +333,15 @@ function HeroDrawing() {
         fill="var(--primary)"
         className="fade-in [animation-delay:1600ms]"
       />
+      <circle
+        cx="271"
+        cy="278"
+        r="5"
+        fill="none"
+        stroke="var(--primary)"
+        strokeWidth=".6"
+        className="about-drawing-focus"
+      />
       <text x="330" y="194" className="label" fill="var(--primary)" fontSize="10">
         DOOR D-14
       </text>
@@ -553,7 +562,7 @@ function About() {
     <>
       <Header />
       <main>
-        <section className="relative grid border-b border-border md:grid-cols-[1.3fr_1fr]">
+        <section className="relative grid items-stretch border-b border-border md:grid-cols-[1.3fr_1fr]">
           <Corners />
           <div className="flex flex-col justify-between gap-10 p-6 pt-10 md:p-8 md:pt-14">
             <p className="label text-muted-foreground">About Heron AI / Sheet A-000</p>
@@ -573,7 +582,7 @@ function About() {
               <span>Reviews · Proposes · Waits for yes</span>
             </div>
           </div>
-          <div className="aspect-square border-t border-border p-4 md:aspect-auto md:border-l md:border-t-0">
+          <div className="aspect-square border-t border-border p-4 md:aspect-auto md:min-h-[500px] md:border-l md:border-t-0 md:p-5">
             <HeroDrawing />
           </div>
         </section>

@@ -226,7 +226,7 @@ export function HeroStage() {
 
       {phase === "reveal" && (
         <div
-          className="pointer-events-none absolute inset-x-0 h-px bg-primary"
+          className="pointer-events-none absolute inset-x-[10%] h-px bg-primary"
           style={{
             top: `${92 - (pct / 100) * 84}%`,
             opacity: pct >= 98 ? Math.max(0, (100 - pct) / 2) : 1,

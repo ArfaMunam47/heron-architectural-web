@@ -75,7 +75,7 @@ export function TaskDemo() {
 
   useEffect(() => {
     if (phase !== "processing") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setProgress(100);
       return;
     }

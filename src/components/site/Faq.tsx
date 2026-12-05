@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Minus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import house from "@/assets/faq-house.jpg";
 
 export const faqs: { q: string; a: string }[] = [
@@ -14,15 +15,15 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can I use HERON AI with my existing design tools?",
-    a: "The product focus is BIM / Revit integration. A live design-tool connection is not part of this website: the demonstration here is simulated. [To confirm: supported tools and release timing.]",
+    a: "The concept focuses on architectural BIM workflows, including Revit. This website does not connect to a live design tool; its demonstrations use sample data only.",
   },
   {
     q: "Is my design data secure?",
-    a: "The sample workflow on this site never uploads or sends model data. Security practices for a live product have not been published yet. [To confirm: data handling and security details.]",
+    a: "The sample workflow runs in this page and does not upload a design file. Security and data-handling practices for a future product have not been specified here.",
   },
   {
     q: "What kind of files are supported?",
-    a: "Supported file formats have not been confirmed yet. [To confirm: file formats.] The sample workflow uses a built-in illustrative floor plan, not your files.",
+    a: "File uploads and supported file formats are not available in this concept. The sample workflow uses a built-in illustrative floor plan, not your files.",
   },
   {
     q: "Do I need technical expertise to use it?",
@@ -95,13 +96,15 @@ export function FaqSection({ asPage = false }: { asPage?: boolean }) {
                     aria-hidden
                     className={`absolute left-0 top-0 h-full w-0.5 bg-primary transition-transform duration-300 origin-top ${isOpen ? "scale-y-100" : "scale-y-0"}`}
                   />
-                  <h3>
-                    <button
+                  <h3 id={`faq-q-${i}`}>
+                    <Button
                       type="button"
+                      variant="ghost"
+                      id={`faq-trigger-${i}`}
                       aria-expanded={isOpen}
                       aria-controls={id}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="group grid w-full grid-cols-[48px_1fr_24px] items-center gap-3 py-5 pl-4 pr-2 text-left transition-colors hover:bg-muted/50 focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-primary md:grid-cols-[64px_1fr_24px]"
+                      className="group h-auto w-full grid-cols-[48px_1fr_24px] items-center gap-3 rounded-none py-5 pl-4 pr-2 text-left transition-colors hover:bg-muted/50 md:grid-cols-[64px_1fr_24px]"
                     >
                       <span
                         className={`font-mono text-sm ${isOpen ? "text-primary" : "text-muted-foreground"}`}
@@ -114,14 +117,16 @@ export function FaqSection({ asPage = false }: { asPage?: boolean }) {
                       ) : (
                         <Plus className="size-4 text-primary transition-transform group-hover:rotate-90" />
                       )}
-                    </button>
+                    </Button>
                   </h3>
                   <div
                     id={id}
                     role="region"
+                    aria-labelledby={`faq-q-${i}`}
+                    aria-hidden={!isOpen}
                     className={`grid transition-[grid-template-rows] duration-300 ease-[var(--ease-arch)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                   >
-                    <div className="overflow-hidden">
+                    <div className="min-h-0 overflow-hidden">
                       <p className="pb-6 pl-[76px] pr-8 text-sm leading-relaxed md:pl-[92px]">
                         {f.a}
                       </p>
@@ -132,11 +137,10 @@ export function FaqSection({ asPage = false }: { asPage?: boolean }) {
             })}
           </ul>
           <div className="mt-6 flex justify-between font-mono text-[10px] uppercase text-muted-foreground">
-            <span>
-              {open === null ? "—" : String(open + 1).padStart(2, "0")} —{" "}
-              {String(faqs.length).padStart(2, "0")}
+            <span aria-live="polite">
+              {open === null ? "Choose a question" : `Question ${String(open + 1).padStart(2, "0")}`} — {String(faqs.length).padStart(2, "0")}
             </span>
-            <span>Placeholders marked [To confirm]</span>
+            <span>Concept information</span>
           </div>
         </div>
       </div>

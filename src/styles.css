@@ -232,9 +232,25 @@
 .hero-building-render {
   opacity: 0;
   visibility: hidden;
-  filter: grayscale(1);
+  filter: grayscale(1) contrast(1.06);
   mix-blend-mode: multiply;
   clip-path: inset(100% 0 0 0);
+}
+.about-drawing-focus {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-focus 2.8s ease-in-out infinite;
+}
+@keyframes about-focus {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
 }
 @keyframes hero-building-resolve {
   from {
@@ -315,6 +331,10 @@
   }
   .marquee {
     animation: none !important;
+  }
+  .about-drawing-focus {
+    animation: none;
+    opacity: 0.65;
   }
 }
 

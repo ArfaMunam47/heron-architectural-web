@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
@@ -8,6 +9,8 @@ import { TaskDemo } from "./TaskDemo";
 import { FaqSection } from "./Faq";
 
 export function Workflow() {
+  const [activeStep, setActiveStep] = useState(0);
+  const [comparison, setComparison] = useState<"before" | "proposed">("proposed");
   const stages = [
     {
       n: "01",
@@ -55,31 +58,45 @@ export function Workflow() {
       ))}
     </ol>,
     <div key="3" className="border border-border">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+        <span className="label text-muted-foreground">Door width / sample</span>
+        <div className="flex border border-border" role="group" aria-label="Door comparison focus">
+          {(["before", "proposed"] as const).map((view) => (
+            <Button
+              key={view}
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-pressed={comparison === view}
+              onClick={() => setComparison(view)}
+              className={`h-7 px-2 label ${comparison === view ? "bg-ink text-ink-foreground" : "text-muted-foreground"}`}
+            >
+              {view === "before" ? "Before" : "Proposed"}
+            </Button>
+          ))}
+        </div>
+      </div>
       <div className="grid grid-cols-2">
         {[
-          ["Before", "900", false],
-          ["Proposed", "920", true],
-        ].map(([k, v, on]) => (
-          <div key={k as string} className={`p-3 ${on ? "border-l border-border" : ""}`}>
-            <span className={`label ${on ? "text-primary" : "text-muted-foreground"}`}>{k}</span>
-            <svg viewBox="0 0 80 40" className="mt-2 w-full" fill="none" aria-hidden>
-              <path d="M4 34H24 M56 34H76" stroke="var(--foreground)" strokeWidth="1.5" />
-              <path
-                d={on ? "M24 34A30 30 0 0 1 54 4" : "M24 34A28 28 0 0 1 52 6"}
-                stroke="var(--border)"
-              />
-              <path
-                d={on ? "M24 34V4" : "M24 34V6"}
-                stroke={on ? "var(--primary)" : "var(--foreground)"}
-                strokeWidth="1.5"
-              />
-            </svg>
-            <p className={`display mt-1 text-2xl ${on ? "text-primary" : ""}`}>
-              {v as string}
-              <span className="ml-1 font-mono text-[10px] font-normal">mm</span>
-            </p>
-          </div>
-        ))}
+          ["Before", "900", "before"],
+          ["Proposed", "920", "proposed"],
+        ].map(([label, value, view]) => {
+          const selected = comparison === view;
+          const proposed = view === "proposed";
+          return (
+            <div key={view} className={`p-3 transition-colors duration-300 ${proposed ? "border-l border-border" : ""} ${selected ? "bg-muted/40" : ""}`}>
+              <span className={`label ${selected ? "text-primary" : "text-muted-foreground"}`}>{label}</span>
+              <svg viewBox="0 0 80 40" className="mt-2 w-full" fill="none" aria-hidden>
+                <path d="M4 34H24 M56 34H76" stroke="var(--foreground)" strokeWidth="1.5" />
+                <path d={proposed ? "M24 34A30 30 0 0 1 54 4" : "M24 34A28 28 0 0 1 52 6"} stroke="var(--border)" />
+                <path d={proposed ? "M24 34V4" : "M24 34V6"} stroke={selected ? "var(--primary)" : "var(--foreground)"} strokeWidth="1.5" />
+              </svg>
+              <p className={`display mt-1 text-2xl ${selected ? "text-primary" : "text-muted-foreground"}`}>
+                {value}<span className="ml-1 font-mono text-[10px] font-normal">mm</span>
+              </p>
+            </div>
+          );
+        })}
       </div>
       <div className="flex items-center justify-between border-t border-border px-3 py-2">
         <span className="label text-muted-foreground">3 sample elements</span>
@@ -104,20 +121,27 @@ export function Workflow() {
         {stages.map((s, i) => (
           <li
             key={s.n}
-            className="relative flex flex-col border-t border-border p-6 md:border-r md:p-8 last:border-r-0"
+            aria-current={activeStep === i ? "step" : undefined}
+            className={`relative flex flex-col border-t p-6 transition-colors duration-300 hover:bg-muted/30 md:border-r md:p-8 last:border-r-0 ${activeStep === i ? "border-primary bg-muted/20" : "border-border"}`}
           >
             {i < 2 && (
               <span
                 aria-hidden
-                className="absolute -right-3 top-[52px] z-10 hidden size-6 place-items-center border border-border bg-background font-mono text-[11px] text-primary md:grid"
+                className={`absolute -right-3 top-[52px] z-10 hidden size-6 place-items-center border border-border bg-background font-mono text-[11px] transition-colors duration-300 md:grid ${activeStep === i || activeStep === i + 1 ? "text-primary" : "text-muted-foreground"}`}
               >
                 →
               </span>
             )}
-            <div className="flex items-start justify-between">
-              <span className="display text-6xl md:text-7xl text-primary">{s.n}</span>
-              <span className="label pt-2 text-muted-foreground">{s.l}</span>
-            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              aria-pressed={activeStep === i}
+              onClick={() => setActiveStep(i)}
+              className="h-auto w-full justify-between p-0 text-left hover:bg-transparent"
+            >
+              <span className="display text-6xl text-primary md:text-7xl">{s.n}</span>
+              <span className={`label pt-2 ${activeStep === i ? "text-primary" : "text-muted-foreground"}`}>{s.l}</span>
+            </Button>
             <h3 className="display mt-5 text-2xl">{s.t}</h3>
             <p className="mb-6 mt-2 text-sm text-muted-foreground">{s.note}</p>
             <div className="mt-auto">{panels[i]}</div>
@@ -130,8 +154,8 @@ export function Workflow() {
 
 export function ClosingCTA() {
   return (
-    <section className="grid border-t border-border md:grid-cols-[2fr_1fr]">
-      <div className="p-6 md:p-8">
+    <section className="grid border-t border-border md:min-h-[300px] md:grid-cols-[2fr_1fr]">
+      <div className="flex flex-col justify-center p-6 md:p-8 md:py-10">
         <p className="label mb-4 text-primary">Less busywork. More design.</p>
         <h2 className="display text-4xl md:text-6xl">
           Keep your focus
@@ -139,7 +163,7 @@ export function ClosingCTA() {
           on the architecture.
         </h2>
       </div>
-      <div className="flex flex-col justify-between gap-8 border-t border-border p-6 md:border-l md:border-t-0">
+      <div className="flex flex-col justify-between gap-8 border-t border-border p-6 md:border-l md:border-t-0 md:p-8">
         <p className="max-w-sm text-sm">
           A clear request. A visible proposal. A decision that stays with you.
         </p>

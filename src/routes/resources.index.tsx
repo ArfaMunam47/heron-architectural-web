@@ -63,7 +63,7 @@ function Resources() {
               to="/resources/$slug"
               params={{ slug: p.slug }}
               key={p.slug}
-              className="group relative -mb-px -mr-px cursor-pointer border-b border-r border-border p-2 transition-colors duration-300 hover:bg-ink hover:text-ink-foreground fade-in"
+              className="group relative -mb-px -mr-px flex cursor-pointer flex-col border-b border-r border-border p-2 transition-colors duration-300 hover:bg-ink hover:text-ink-foreground fade-in"
               style={{ animationDelay: `${i * 80}ms` }}
             >
               <Plus className="left-1 top-1 opacity-0 group-hover:opacity-100" />
@@ -75,14 +75,14 @@ function Resources() {
                   height={736}
                   loading="lazy"
                   alt=""
-                  className={`aspect-[5/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${i % 3 === 1 ? "aspect-[4/5]" : ""}`}
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               </div>
-              <p className="mt-4 font-mono text-[9px] uppercase text-muted-foreground group-hover:text-ink-foreground/70">
+              <p className="mt-4 min-h-[1.2em] font-mono text-[9px] uppercase text-muted-foreground group-hover:text-ink-foreground/70">
                 {p.category.replaceAll("-", " ")} / Sample editorial
               </p>
-              <h2 className="display mt-1 line-clamp-2 text-[17px] leading-none ">{p.title}</h2>
-              <p className="mt-1.5 line-clamp-2 text-xs leading-snug opacity-75">{p.summary}</p>
+              <h2 className="display mt-1 min-h-[2.4em] line-clamp-2 text-[17px] leading-none">{p.title}</h2>
+              <p className="mt-1.5 line-clamp-2 min-h-[2.5em] text-xs leading-snug opacity-75">{p.summary}</p>
             </Link>
           ))}
         </div>
