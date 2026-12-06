@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Brands } from "@/components/site/Brands";
@@ -54,7 +54,7 @@ function ChatPage() {
     return () => window.clearTimeout(timer);
   }, [pending]);
 
-  const sendMessage = (event: React.FormEvent<HTMLFormElement>) => {
+  const sendMessage = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const text = draft.trim();
     if (!text || pending) return;
