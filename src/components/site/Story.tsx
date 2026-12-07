@@ -154,7 +154,7 @@ export function Workflow() {
 
 export function ClosingCTA() {
   return (
-    <section className="grid border-t border-border md:min-h-[300px] md:grid-cols-[2fr_1fr]">
+    <section className="grid border-t border-border md:min-h-[300px] md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="flex flex-col justify-center p-6 md:p-8 md:py-10">
         <p className="label mb-4 text-primary">Less busywork. More design.</p>
         <h2 className="display text-4xl md:text-6xl">
@@ -167,7 +167,7 @@ export function ClosingCTA() {
         <p className="max-w-sm text-sm">
           A clear request. A visible proposal. A decision that stays with you.
         </p>
-        <Button asChild className="label justify-between shadow-none">
+        <Button asChild className="label h-auto min-h-9 w-full min-w-0 justify-between whitespace-normal text-left shadow-none">
           <Link to="/" hash="demo">
             Try the sample workflow <ArrowUpRight />
           </Link>
