@@ -28,28 +28,28 @@ export const Route = createFileRoute("/pricing")({
 const plans = [
   {
     n: "Free",
-    d: "For individuals exploring Heron's chat and suggestions.",
+    d: "Illustrative tier for individuals exploring the Heron concept.",
     m: 0,
-    cta: "Get started",
+    cta: "Contact us",
     dark: false,
   },
   {
     n: "Standard",
-    d: "For individuals and small firms ready to let Heron edit inside Revit.",
+    d: "Illustrative tier for individuals and small firms studying a Revit-oriented workflow.",
     m: 99,
     cta: "Contact us",
     dark: false,
   },
   {
     n: "Business",
-    d: "For medium firms and collaborative, multi-office teams.",
+    d: "Illustrative tier for teams considering shared review workflows.",
     m: 295,
     cta: "Contact us",
     dark: true,
   },
   {
     n: "Enterprise",
-    d: "For large firms, universities, and multi-office deployments.",
+    d: "Illustrative tier for larger organizations evaluating future needs.",
     m: null,
     cta: "Contact us",
     dark: false,
