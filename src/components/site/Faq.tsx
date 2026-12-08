@@ -104,14 +104,16 @@ export function FaqSection({ asPage = false }: { asPage?: boolean }) {
                       aria-expanded={isOpen}
                       aria-controls={id}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="group h-auto w-full grid-cols-[48px_1fr_24px] items-center gap-3 rounded-none py-5 pl-4 pr-2 text-left transition-colors hover:bg-muted/50 md:grid-cols-[64px_1fr_24px]"
+                      className="group h-auto w-full grid-cols-[48px_1fr_24px] items-center gap-3 rounded-none py-5 pl-4 pr-2 text-left text-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:text-foreground md:grid-cols-[64px_1fr_24px]"
                     >
                       <span
                         className={`font-mono text-sm ${isOpen ? "text-primary" : "text-muted-foreground"}`}
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[15px] font-medium leading-snug md:text-lg">{f.q}</span>
+                      <span className="text-[15px] font-medium leading-snug text-foreground group-hover:text-foreground group-focus-visible:text-foreground md:text-lg">
+                        {f.q}
+                      </span>
                       {isOpen ? (
                         <Minus className="size-4 text-primary" />
                       ) : (
