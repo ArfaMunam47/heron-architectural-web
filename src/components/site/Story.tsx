@@ -84,15 +84,30 @@ export function Workflow() {
           const selected = comparison === view;
           const proposed = view === "proposed";
           return (
-            <div key={view} className={`p-3 transition-colors duration-300 ${proposed ? "border-l border-border" : ""} ${selected ? "bg-muted/40" : ""}`}>
-              <span className={`label ${selected ? "text-primary" : "text-muted-foreground"}`}>{label}</span>
+            <div
+              key={view}
+              className={`p-3 transition-colors duration-300 ${proposed ? "border-l border-border" : ""} ${selected ? "bg-muted/40" : ""}`}
+            >
+              <span className={`label ${selected ? "text-primary" : "text-muted-foreground"}`}>
+                {label}
+              </span>
               <svg viewBox="0 0 80 40" className="mt-2 w-full" fill="none" aria-hidden>
                 <path d="M4 34H24 M56 34H76" stroke="var(--foreground)" strokeWidth="1.5" />
-                <path d={proposed ? "M24 34A30 30 0 0 1 54 4" : "M24 34A28 28 0 0 1 52 6"} stroke="var(--border)" />
-                <path d={proposed ? "M24 34V4" : "M24 34V6"} stroke={selected ? "var(--primary)" : "var(--foreground)"} strokeWidth="1.5" />
+                <path
+                  d={proposed ? "M24 34A30 30 0 0 1 54 4" : "M24 34A28 28 0 0 1 52 6"}
+                  stroke="var(--border)"
+                />
+                <path
+                  d={proposed ? "M24 34V4" : "M24 34V6"}
+                  stroke={selected ? "var(--primary)" : "var(--foreground)"}
+                  strokeWidth="1.5"
+                />
               </svg>
-              <p className={`display mt-1 text-2xl ${selected ? "text-primary" : "text-muted-foreground"}`}>
-                {value}<span className="ml-1 font-mono text-[10px] font-normal">mm</span>
+              <p
+                className={`display mt-1 text-2xl ${selected ? "text-primary" : "text-muted-foreground"}`}
+              >
+                {value}
+                <span className="ml-1 font-mono text-[10px] font-normal">mm</span>
               </p>
             </div>
           );
@@ -140,7 +155,11 @@ export function Workflow() {
               className="h-auto w-full justify-between p-0 text-left hover:bg-transparent"
             >
               <span className="display text-6xl text-primary md:text-7xl">{s.n}</span>
-              <span className={`label pt-2 ${activeStep === i ? "text-primary" : "text-muted-foreground"}`}>{s.l}</span>
+              <span
+                className={`label pt-2 ${activeStep === i ? "text-primary" : "text-muted-foreground"}`}
+              >
+                {s.l}
+              </span>
             </Button>
             <h3 className="display mt-5 text-2xl">{s.t}</h3>
             <p className="mb-6 mt-2 text-sm text-muted-foreground">{s.note}</p>
@@ -167,7 +186,10 @@ export function ClosingCTA() {
         <p className="max-w-sm text-sm">
           A clear request. A visible proposal. A decision that stays with you.
         </p>
-        <Button asChild className="label h-auto min-h-9 w-full min-w-0 justify-between whitespace-normal text-left shadow-none">
+        <Button
+          asChild
+          className="label h-auto min-h-9 w-full min-w-0 justify-between whitespace-normal text-left shadow-none"
+        >
           <Link to="/" hash="demo">
             Try the sample workflow <ArrowUpRight />
           </Link>

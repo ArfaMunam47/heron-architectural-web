@@ -35,7 +35,11 @@ type Message = { role: "you" | "heron"; text: string; review?: boolean };
 
 const initialMessages: Message[] = [
   { role: "you", text: "Flag any doors under 900 mm on Level 02." },
-  { role: "heron", text: "The sample model has three doors to review. Resize them to 920 mm?", review: true },
+  {
+    role: "heron",
+    text: "The sample model has three doors to review. Resize them to 920 mm?",
+    review: true,
+  },
 ];
 
 function ChatPage() {
@@ -47,7 +51,11 @@ function ChatPage() {
     const timer = window.setTimeout(() => {
       setMessages((current) => [
         ...current,
-        { role: "heron", text: "Sample response: a scoped proposal can be reviewed below. This preview does not connect to a live model.", review: true },
+        {
+          role: "heron",
+          text: "Sample response: a scoped proposal can be reviewed below. This preview does not connect to a live model.",
+          review: true,
+        },
       ]);
       setPending(false);
     }, 520);
@@ -98,11 +106,20 @@ function ChatPage() {
             />
             <div className="absolute bottom-3 right-3 flex max-h-[48vh] w-[min(88%,24rem)] min-w-56 flex-col border-b-4 border-ink bg-background shadow-[0_0_0_1px_var(--color-border)] fade-in [animation-delay:600ms]">
               <div className="flex items-center justify-between bg-ink px-2 py-1.5 label text-ink-foreground">
-                <span>Heron Chat</span><span className="text-ink-foreground/60">Sample</span>
+                <span>Heron Chat</span>
+                <span className="text-ink-foreground/60">Sample</span>
               </div>
-              <div className="min-h-28 space-y-2 overflow-y-auto p-2" role="log" aria-label="Sample Heron conversation" aria-live="polite">
+              <div
+                className="min-h-28 space-y-2 overflow-y-auto p-2"
+                role="log"
+                aria-label="Sample Heron conversation"
+                aria-live="polite"
+              >
                 {messages.map((message, index) => (
-                  <div key={`${message.role}-${index}`} className={`fade-in ${message.role === "you" ? "ml-auto w-fit max-w-[88%] bg-muted px-2 py-1" : "w-fit max-w-[92%] border-l-2 border-primary px-2 py-1"}`}>
+                  <div
+                    key={`${message.role}-${index}`}
+                    className={`fade-in ${message.role === "you" ? "ml-auto w-fit max-w-[88%] bg-muted px-2 py-1" : "w-fit max-w-[92%] border-l-2 border-primary px-2 py-1"}`}
+                  >
                     <p className="text-[10px] leading-snug">{message.text}</p>
                     {message.review && (
                       <a href="#demo" className="label mt-1 inline-flex text-primary underline">
@@ -111,7 +128,14 @@ function ChatPage() {
                     )}
                   </div>
                 ))}
-                {pending && <p className="w-fit border-l-2 border-primary px-2 py-1 font-mono text-[9px] text-muted-foreground fade-in" role="status">Preparing sample response…</p>}
+                {pending && (
+                  <p
+                    className="w-fit border-l-2 border-primary px-2 py-1 font-mono text-[9px] text-muted-foreground fade-in"
+                    role="status"
+                  >
+                    Preparing sample response…
+                  </p>
+                )}
               </div>
               <form onSubmit={sendMessage} className="m-2 flex min-w-0 border border-border">
                 <input
@@ -121,7 +145,14 @@ function ChatPage() {
                   placeholder="Write a sample request…"
                   className="min-w-0 flex-1 bg-transparent px-2 py-1.5 font-mono text-[9px] outline-none placeholder:text-muted-foreground"
                 />
-                <Button type="submit" variant="ghost" size="icon" aria-label="Send sample request" disabled={!draft.trim() || pending} className="h-8 w-8 shrink-0 border-l border-border text-primary">
+                <Button
+                  type="submit"
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Send sample request"
+                  disabled={!draft.trim() || pending}
+                  className="h-8 w-8 shrink-0 border-l border-border text-primary"
+                >
                   <ArrowUpRight />
                 </Button>
               </form>

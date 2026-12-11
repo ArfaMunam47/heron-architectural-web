@@ -140,7 +140,10 @@ export function FaqSection({ asPage = false }: { asPage?: boolean }) {
           </ul>
           <div className="mt-6 flex justify-between font-mono text-[10px] uppercase text-muted-foreground">
             <span aria-live="polite">
-              {open === null ? "Choose a question" : `Question ${String(open + 1).padStart(2, "0")}`} — {String(faqs.length).padStart(2, "0")}
+              {open === null
+                ? "Choose a question"
+                : `Question ${String(open + 1).padStart(2, "0")}`}{" "}
+              — {String(faqs.length).padStart(2, "0")}
             </span>
             <span>Concept information</span>
           </div>

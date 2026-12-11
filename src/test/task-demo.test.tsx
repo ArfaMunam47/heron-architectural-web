@@ -35,7 +35,10 @@ describe("Simulated model workflow", () => {
     const select = screen.getByRole("combobox");
     fireEvent.change(select, { target: { value: "rooms" } });
 
-    expect(screen.getByRole("img", { name: /sample floor plan/i })).toHaveAttribute("data-selected-task", "rooms");
+    expect(screen.getByRole("img", { name: /sample floor plan/i })).toHaveAttribute(
+      "data-selected-task",
+      "rooms",
+    );
     expect(screen.getByText("L02-STU-01")).toBeInTheDocument();
     expect(screen.getByText("L02-MTG-01")).toBeInTheDocument();
     expect(screen.getByText("Example proposal / Preview")).toBeInTheDocument();
@@ -44,7 +47,9 @@ describe("Simulated model workflow", () => {
   it("lets a reviewer keep the original instead of approving the sample proposal", async () => {
     render(<TaskDemo />);
     fireEvent.click(screen.getByRole("button", { name: /Run sample task/ }));
-    fireEvent.click(await screen.findByRole("button", { name: /Keep original/ }, { timeout: 3000 }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Keep original/ }, { timeout: 3000 }),
+    );
 
     expect(screen.getByRole("status")).toHaveTextContent("Original kept");
     expect(screen.getByText("Original retained")).toBeInTheDocument();

@@ -84,7 +84,7 @@ export function SiteOfTheDay() {
   return (
     <aside
       aria-label="Award: Site of the Day"
-      className="fixed bottom-4 right-3 z-30 flex w-8 flex-col items-stretch border border-foreground bg-background md:bottom-auto md:right-3 md:top-1/2 md:w-9 md:-translate-y-1/2"
+      className="fixed bottom-4 right-3 z-30 hidden w-8 flex-col items-stretch border border-foreground bg-background md:bottom-auto md:right-3 md:top-1/2 md:flex md:w-9 md:-translate-y-1/2"
     >
       <span className="flex h-8 items-center justify-center bg-primary text-[12px] font-bold text-primary-foreground md:h-9">
         W.

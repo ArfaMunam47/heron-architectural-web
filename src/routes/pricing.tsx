@@ -79,13 +79,18 @@ function Pricing() {
               <Reveal delay={120}>you get back</Reveal>
             </h1>
             <p className="mt-3 text-[15px] fade-in [animation-delay:400ms]">
-              A concept pricing study for discussion. No plan or payment is available through this page.
+              A concept pricing study for discussion. No plan or payment is available through this
+              page.
             </p>
           </div>
         </section>
         <div className="grid border-t border-border md:grid-cols-[1fr_3fr]">
           <div className="hidden md:block" />
-          <div className="grid grid-cols-2 border-l border-border" role="group" aria-label="Pricing period">
+          <div
+            className="grid grid-cols-2 border-l border-border"
+            role="group"
+            aria-label="Pricing period"
+          >
             {[false, true].map((y) => (
               <Button
                 variant="ghost"

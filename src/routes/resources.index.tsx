@@ -81,8 +81,12 @@ function Resources() {
               <p className="mt-4 min-h-[1.2em] font-mono text-[9px] uppercase text-muted-foreground group-hover:text-ink-foreground/70">
                 {p.category.replaceAll("-", " ")} / Sample editorial
               </p>
-              <h2 className="display mt-1 min-h-[2.4em] line-clamp-2 text-[17px] leading-none">{p.title}</h2>
-              <p className="mt-1.5 line-clamp-2 min-h-[2.5em] text-xs leading-snug opacity-75">{p.summary}</p>
+              <h2 className="display mt-1 min-h-[2.4em] line-clamp-2 text-[17px] leading-none">
+                {p.title}
+              </h2>
+              <p className="mt-1.5 line-clamp-2 min-h-[2.5em] text-xs leading-snug opacity-75">
+                {p.summary}
+              </p>
             </Link>
           ))}
         </div>
