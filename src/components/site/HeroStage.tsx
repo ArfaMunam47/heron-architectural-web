@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Corners } from "./Bits";
-import house from "@/assets/hero-house-clean.jpg";
+import house from "@/assets/hero-house-clean.png";
 
 /** Clean elevation traced to the rendered house in the same 1536x768 image coordinates. */
 const construction = [

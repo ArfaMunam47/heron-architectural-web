@@ -232,8 +232,6 @@
 .hero-building-render {
   opacity: 0;
   visibility: hidden;
-  filter: grayscale(1) contrast(1.06);
-  mix-blend-mode: multiply;
   clip-path: inset(100% 0 0 0);
 }
 .about-drawing-focus {
